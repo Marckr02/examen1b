@@ -1,0 +1,462 @@
+/* ================================================
+   VARIABLES / DESIGN TOKENS
+   ================================================ */
+:root {
+    /* COLORES */
+    --color-azul:    #209dc7;
+    --color-naranja: hsl(40, 97%, 50%);
+    --color-negro:   #000;
+    --color-gris:    #EEE;
+    --color-blanco:  #FFF;
+
+    /* Alias / paleta extendida */
+    --color-primario: var(--color-azul);
+    --color-warning:  var(--color-naranja);
+
+    /* TIPOGRAFÍA */
+    --fuente-familia: Verdana, sans-serif;
+    --fuente-normal:  1rem;
+    --fuente-sm:      0.8rem;
+
+    --fuente-principal: var(--fuente-familia);
+    --fuente-titulo2:  1.25rem;
+    --fuente-mini:     0.9rem;
+    /* ESPACIADO */
+    --padding: 10px;
+
+    --padding-lateral: 16px;
+    --padding-seccion: 24px;
+    /* BORDES */
+    --borde-ancho:      4px;
+    --borde-estilo:     solid;
+    --borde-color:      var(--color-naranja);
+    --borde-redondeado: 25px;
+
+    --borde-tarjeta:    var(--borde-redondeado);
+                /* DIMENSIONES CÍRCULOS */
+            --circulo-exterior: 255px;
+            --circulo-interior: 233px;
+    --borde-circulo: 5px;
+
+
+    /* SOMBRA */
+    --sombra: 6px 6px 15px var(--color-gris);
+
+    /* CARTAS */
+    --carta-ancho: 180px;
+}
+
+/* ================================================
+   RESET GENERAL
+   ================================================ */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Sin espacio entre navegador y página */
+body {
+    margin: 0;
+    font-family: var(--fuente-familia);
+    font-size: var(--fuente-normal);
+    color: var(--color-negro);
+    background-color: var(--color-blanco);
+}
+
+/* ================================================
+   TIPOGRAFÍA
+   ================================================ */
+.font-sm   { font-size: var(--fuente-sm); }
+.font-bold { font-weight: bold; }
+
+/* ================================================
+   COLORES DE TEXTO
+   ================================================ */
+.text-azul    { color: var(--color-azul); }
+.text-naranja { color: var(--color-naranja); }
+.text-negro   { color: var(--color-negro); }
+.text-blanco  { color: var(--color-blanco); }
+
+/* ================================================
+   FONDOS
+   ================================================ */
+.bg-azul    { background-color: var(--color-azul); }
+.bg-naranja { background-color: var(--color-naranja); }
+.bg-gris    { background-color: var(--color-gris); }
+.bg-blanco  { background-color: var(--color-blanco); }
+
+/* ================================================
+   GENERALES — SECTION, H1, INPUT
+   ================================================ */
+section {
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+h1 {
+    padding-top: 30px;
+    padding-bottom: 30px;
+     text-align: center;
+    color: var(--color-azul);
+}
+
+input[type="text"],
+input[type="submit"] {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+.contactos {
+    background-color: var(--color-primario);
+    color: var(--color-blanco);
+    font-family: var(--fuente-familia);
+    font-size: var(--fuente-normal);
+    width: 100%;
+    padding: 8px var(--padding-lateral);
+    display: flex;
+    justify-content: left;
+}
+/* ================================================
+   PADDING UTILITARIO
+   ================================================ */
+.padding { padding: var(--padding); }
+
+/* ================================================
+   FLEX / ALINEACIÓN
+   ================================================ */
+.d-flex              { display: flex; }
+.justify-between     { justify-content: space-between; }
+.justify-around      { justify-content: space-around; }
+.align-center        { align-items: center; }
+.flex-wrap           { flex-wrap: wrap; }
+
+/* ================================================
+   BORDES Y SOMBRAS
+   ================================================ */
+.borde {
+    border: var(--borde-ancho) var(--borde-estilo) var(--borde-color);
+}
+.redondeado {
+    border-radius: var(--borde-redondeado);
+}
+.sombra {
+    box-shadow: var(--sombra);
+}
+
+/* ================================================
+   NAVEGACIÓN  (lista no ordenada)
+   ================================================ */
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: var(--padding);
+}
+
+nav ul li a {
+    font-family: var(--fuente-familia);
+    font-size: var(--fuente-normal);
+    color: var(--color-negro);
+    text-decoration: none;
+}
+
+/* ================================================
+   CARTAS  (Guardería, Campo, Zoológico)
+   ================================================ */
+
+        /* ================================================
+           NAVBAR
+           ================================================ */
+        .navbar {
+            height: 70px;
+            background-color: var(--color-blanco);
+            padding-left: var(--padding-lateral);
+            padding-right: var(--padding-lateral);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .navbar__links { display: flex; gap: 32px; }
+        .navbar__links a {
+            font-family: var(--fuente-principal);
+            font-size: var(--fuente-normal);
+            font-weight: 400;
+            color: var(--color-azul);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .navbar__links a:hover { color: var(--color-warning); }
+        .navbar__right { display: flex; align-items: center; gap: 20px; }
+        .navbar__divider {
+            width: 1px;
+            height: 24px;
+            background-color: rgba(255,255,255,0.5);
+        }
+        .navbar__right img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+        }
+
+        
+        /* ================================================
+           SECCIÓN SERVICIOS
+           ================================================ */
+        .servicios {
+            padding-top: var(--padding-seccion);
+            padding-bottom: var(--padding-seccion);
+            padding-left: var(--padding-lateral);
+            padding-right: var(--padding-lateral);
+            background-color: var(--color-blanco);
+        }
+        .servicios__grid {
+            display: flex;
+            gap: 50px;
+            justify-content: center;
+            align-items: flex-start;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            padding: 8px 0;
+        }
+        /* Si el HTML no usa .servicios__grid, aplicar al contenedor directo */
+        .servicios > div {
+            display: flex;
+            gap: 50px;
+            justify-content: center;
+            align-items: flex-start;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            padding: 8px 0;
+        }
+        .servicios > div > div {
+            max-width: 330px;
+            flex: 0 0 330px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+        .tarjeta {
+            max-width: 330px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .tarjeta__header-title {
+            font-family: var(--fuente-principal);
+            font-size: var(--fuente-titulo2);
+            font-weight: 600;
+            color: var(--color-azul);
+            text-align: center;
+        }
+        .tarjeta__img {
+            height: 180px;
+            object-fit: cover;
+            width: 100%;
+        }
+
+/* CÍRCULOS PARA IMÁGENES EN SERVICIOS */
+.circulo-exterior {
+    width: var(--circulo-exterior);
+    height: var(--circulo-exterior);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: var(--borde-circulo) solid var(--color-naranja);
+}
+.circulo-interior {
+    width: var(--circulo-interior);
+    height: var(--circulo-interior);
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-blanco);
+}
+
+/* imágenes dentro del contenedor circular */
+.circulo-interior .tarjeta__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 50%;
+}
+
+/* imágenes sueltas en .servicios también serán circulares */
+.servicios .tarjeta__img {
+    width: var(--circulo-interior);
+    height: var(--circulo-interior);
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    border: var(--borde-circulo) solid var(--color-naranja);
+}
+        .tarjeta__body {
+            padding: 12px 0;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .tarjeta__desc {
+            font-family: var(--fuente-principal);
+            font-size: var(--fuente-mini);
+            color: var(--color-negro);
+            line-height: 1.5;
+        }
+        .tarjeta__footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: auto;
+            padding-top: 8px;
+        }
+        .tarjeta__precio {
+            font-family: var(--fuente-principal);
+            font-size: var(--fuente-titulo2);
+            font-weight: 700;
+            color: var(--color-negro);
+        }
+
+    /* ================================================
+       SECCIÓN 3 — CONTÁCTENOS
+       ================================================ */
+    .contactenos {
+        background-color: var(--color-negro);
+        color: var(--color-blanco);
+        padding: 24px var(--padding-lateral);
+    }
+    .contactenos > div {
+        display: flex;
+        gap: 24px;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+    .contactenos__links {
+        flex: 1 1 40%;
+        text-align: left;
+    }
+    .contactenos__links ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    .contactenos__links .contact-link {
+        color: var(--color-blanco);
+        text-decoration: none;
+        display: block;
+        padding: 6px 0;
+    }
+    .contactenos__info {
+        flex: 1 1 50%;
+        text-align: left;
+        color: var(--color-blanco);
+    }
+    .contact-form .contact-input,
+    .contact-form .contact-submit {
+        background: #fff;
+        color: #000;
+        padding: 8px;
+        border-radius: 4px;
+        border: none;
+        display: inline-block;
+        margin: 6px 0;
+    }
+
+/* Estilos específicos para '¿Necesitas más información?' */
+.contactenos__info h2 {
+    color: var(--color-naranja);
+    font-size: 2.25rem;
+    font-weight: 800;
+    margin: 0 0 12px 0;
+}
+.contactenos__info .contact-form p {
+    color: var(--color-blanco);
+    font-size: 1rem;
+    margin: 0 0 8px 0;
+}
+    .contact-form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+.contact-form .contact-input {
+    width: 90%;
+    max-width: 520px;
+    border-radius: 999px;
+    padding: 12px 18px;
+    background: var(--color-blanco);
+    color: var(--color-negro);
+    border: none;
+    box-sizing: border-box;
+}
+.contact-form .contact-submit {
+    width: 90%;
+    max-width: 520px;
+    border-radius: 999px;
+    padding: 12px 18px;
+    background: var(--color-naranja);
+    color: var(--color-blanco);
+    border: none;
+    cursor: pointer;
+    font-weight: 700;
+}
+.contact-form input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--color-naranja);
+}
+
+    /* FOOTER */
+    footer {
+        background-color: var(--color-naranja);
+        color: var(--color-negro);
+        padding: 16px;
+        text-align: center;
+    }
+
+/* ================================================
+   SECCIÓN 2 — OPINIONES DE CLIENTES
+   ================================================ */
+.opiniones {
+    background-color: var(--color-gris);
+    padding: 24px var(--padding-lateral);
+}
+
+/* Primer párrafo (resumen) centrado */
+.opiniones > p:first-of-type {
+    text-align: center;
+}
+
+/* Testimonios: fila horizontal, centrados */
+.opiniones__list {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding-top: 16px;
+}
+
+.opinion {
+    max-width: 320px;
+    flex: 0 0 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+}
+
+/* Nombre en azul, comentario en negro */
+.opinion__nombre {
+    color: var(--color-azul);
+    font-weight: 700;
+}
+.opinion__texto {
+    color: var(--color-negro);
+}
